@@ -2,6 +2,7 @@
 
 import { registerStore } from "../kv";
 import { weekStart } from "../links";
+import type { Tone } from "../store";
 import { iso } from "./calendar";
 
 /**
@@ -9,7 +10,7 @@ import { iso } from "./calendar";
  * A day counts when every must of that day is ticked. Each week (Saturday to Friday)
  * forgives one missed day: 6 of 7 keeps the streak, a second miss ends it.
  */
-export interface Must { id: string; title: string; since: string; removed?: string }
+export interface Must { id: string; title: string; since: string; removed?: string; icon?: string; tone?: Tone }
 export interface MustState { items: Must[]; log: Record<string, string[]> } // log: ids ticked on each date
 
 export const mustStore = registerStore<MustState>("pro_musts_v1", { items: [], log: {} });

@@ -1,20 +1,27 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Flame, Gift, X } from "lucide-react";
+import { BookOpen, Check, Dumbbell, Flame, Gift, Heart, Languages, Leaf, Medal, Moon, PiggyBank, Plus, Star, Droplet, X } from "lucide-react";
 import { iso } from "./data/calendar";
 import { activeOn, mustStore, streakOf } from "./data/musts";
 import { weekStart } from "./links";
-import { uid } from "./store";
+import { TONE, uid, type Tone } from "./store";
 import { Panel, PanelHead } from "./ui";
 import { Remove, field } from "./pages/kit";
+
+const ICONS = { star: Star, gym: Dumbbell, read: BookOpen, language: Languages, water: Droplet, sleep: Moon, heart: Heart, leaf: Leaf, money: PiggyBank };
+type IconName = keyof typeof ICONS;
+const TONES: Tone[] = ["coral", "blue", "violet", "green", "sun", "pink", "sky"];
+/** Medal on a card: earned by that habit's own streak. */
+const medal = (n: number) => (n >= 100 ? { color: "#e0a100", name: "Gold" } : n >= 30 ? { color: "#8f9bb3", name: "Silver" } : n >= 7 ? { color: "#b8733d", name: "Bronze" } : null);
 
 const DAYS = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"];
 
 /** The things that must happen every day, with their streak. */
 export default function Musts({ now }: { now: Date }) {
   const s = mustStore.use() ?? mustStore.get();
-  const [text, setText] = useState(""), [editing, setEditing] = useState(false);
+  const [text, setText] = useState(""), [editing, setEditing] = useState(false), [adding, setAdding] = useState(false);
+  const [icon, setIcon] = useState<IconName>("star");
   const today = iso(now);
   const list = activeOn(s, today);
   const ticked = new Set(s.log[today]);
@@ -22,7 +29,7 @@ export default function Musts({ now }: { now: Date }) {
   const { streak, best, misses, marks } = streakOf(s, today);
   const first = weekStart(now);
 
-  const note = !list.length ? "Add what has to happen every single day."
+  const note = !list.length ? "Add a habit once. It comes back every day."
     : done === list.length ? "All done today. The flame is safe."
     : misses >= 2 ? "This week's gift is used. Finish today to build a new streak."
     : misses === 1 ? "Gift used this week. One more miss ends the streak."
@@ -36,8 +43,8 @@ export default function Musts({ now }: { now: Date }) {
   const add = (e: React.FormEvent) => {
     e.preventDefault();
     if (!text.trim()) return;
-    mustStore.update((m) => ({ ...m, items: [...m.items, { id: uid(), title: text.trim(), since: today }] }));
-    setText("");
+    mustStore.update((m) => ({ ...m, items: [...m.items, { id: uid(), title: text.trim(), since: today, icon, tone: TONES[m.items.length % TONES.length] }] }));
+    setText(""); setIcon("star"); setAdding(false);
   };
 
   return (
@@ -68,25 +75,60 @@ export default function Musts({ now }: { now: Date }) {
         })}
       </div>
 
-      <div className="divide-y divide-[var(--dl-line)]">
-        {list.map((m) => (
-          <div key={m.id} className="flex items-center gap-2.5 py-2">
-            <button className="dl-check" data-on={ticked.has(m.id)} aria-label={ticked.has(m.id) ? `Mark ${m.title} not done` : `Mark ${m.title} done`} onClick={() => toggle(m.id)}>{ticked.has(m.id) && <Check className="h-3.5 w-3.5" strokeWidth={3} />}</button>
-            <span className={`min-w-0 flex-1 text-[14px] font-medium ${ticked.has(m.id) ? "text-[var(--dl-ink-3)] line-through" : ""}`}>{m.title}</span>
-            {editing && <Remove label={`Delete ${m.title}`} onConfirm={() => mustStore.update((x) => ({ ...x, items: x.items.flatMap((i) => (i.id !== m.id ? [i] : i.since === today ? [] : [{ ...i, removed: today }])) }))} />}
-          </div>
-        ))}
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+        {list.map((m) => {
+          const on = ticked.has(m.id), tone = TONE[m.tone ?? "coral"], Icon = ICONS[m.icon as IconName] ?? Star;
+          const own = streakOf({ items: [m], log: s.log }, today).streak, won = medal(own);
+          return (
+            <div key={m.id} className="relative min-w-0">
+              <button onClick={() => toggle(m.id)} aria-pressed={on} aria-label={on ? `Mark ${m.title} not done` : `Mark ${m.title} done`}
+                className="flex min-h-[124px] w-full flex-col justify-between gap-3 rounded-2xl p-3 text-left transition-transform active:scale-95"
+                style={{ background: on ? tone.bg : tone.soft, color: on ? "#fff" : undefined }}>
+                <span className="flex w-full items-center justify-between gap-2">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full" style={{ background: on ? "rgba(255,255,255,0.28)" : "var(--dl-surface)", color: on ? "#fff" : tone.ink }}>
+                    {on ? <Check className="h-5 w-5" strokeWidth={3} /> : <Icon className="h-5 w-5" />}
+                  </span>
+                  <span className="flex items-center gap-1 text-[13px] font-bold tabular-nums" data-streak={own}><Flame className="h-4 w-4" fill={own ? "currentColor" : "none"} />{own}</span>
+                </span>
+                <span className="flex w-full items-end justify-between gap-1">
+                  <span className="min-w-0">
+                    <span className="block text-[14px] leading-tight font-semibold break-words">{m.title}</span>
+                    <span className="mt-0.5 block text-[12px] opacity-75">{on ? "Done" : "Tap when done"}</span>
+                  </span>
+                  {won && <Medal className="h-6 w-6 shrink-0" style={{ color: on ? "#fff" : won.color }} aria-label={`${won.name} medal`} />}
+                </span>
+              </button>
+              {editing && (
+                <div className="absolute top-1 left-1/2 -translate-x-1/2 rounded-full bg-[var(--dl-surface)] shadow">
+                  <Remove label={`Delete ${m.title}`} onConfirm={() => mustStore.update((x) => ({ ...x, items: x.items.flatMap((i) => (i.id !== m.id ? [i] : i.since === today ? [] : [{ ...i, removed: today }])) }))} />
+                </div>
+              )}
+            </div>
+          );
+        })}
+        <button onClick={() => setAdding(true)} className="flex min-h-[124px] flex-col items-center justify-center gap-1 rounded-2xl border border-dashed text-[13px] font-semibold text-[var(--dl-ink-3)]" style={{ borderColor: "var(--dl-line)" }}>
+          <Plus className="h-6 w-6" />Add a habit
+        </button>
       </div>
 
-      {(editing || !list.length) && (
-        <form onSubmit={add} className="mt-2 flex gap-2">
-          <input className={`${field} flex-1`} placeholder="e.g. 30 minutes of German" aria-label="New daily must" value={text} onChange={(e) => setText(e.target.value)} />
-          <button className="dl-btn dl-btn-primary h-10" disabled={!text.trim()}>Add</button>
+      {adding && (
+        <form onSubmit={add} className="mt-3 space-y-2">
+          <div className="flex gap-2">
+            <input autoFocus className={`${field} flex-1`} placeholder="e.g. 30 minutes of German" aria-label="New daily must" value={text} onChange={(e) => setText(e.target.value)} />
+            <button className="dl-btn dl-btn-primary h-10" disabled={!text.trim()}>Add</button>
+            <button type="button" className="dl-btn dl-btn-ghost h-10" aria-label="Cancel" onClick={() => setAdding(false)}><X className="h-4 w-4" /></button>
+          </div>
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Icon">
+            {(Object.keys(ICONS) as IconName[]).map((k) => {
+              const I = ICONS[k];
+              return <button type="button" key={k} aria-label={k} aria-pressed={icon === k} onClick={() => setIcon(k)} className="flex h-10 w-10 items-center justify-center rounded-full" style={icon === k ? { background: "var(--dl-primary)", color: "#fff" } : { background: "var(--dl-surface-2)" }}><I className="h-4 w-4" /></button>;
+            })}
+          </div>
         </form>
       )}
       <div className="mt-3 flex items-center justify-between gap-3">
         <p className="text-[12.5px] font-semibold text-[var(--dl-ink-3)]">{note}{best > streak ? ` Best: ${best}.` : ""}</p>
-        {list.length > 0 && <button className="shrink-0 text-[12.5px] font-semibold text-[var(--dl-primary)]" onClick={() => setEditing(!editing)}>{editing ? "Close" : "Edit list"}</button>}
+        {list.length > 0 && <button className="shrink-0 text-[12.5px] font-semibold text-[var(--dl-primary)]" onClick={() => setEditing(!editing)}>{editing ? "Close" : "Edit habits"}</button>}
       </div>
     </Panel>
   );

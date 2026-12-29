@@ -14,4 +14,5 @@ Build the single page: npm run single  ->  single/planner.html
 - Year page: year goals, 4 phases × 12 weekly sprints + review weeks, tasks by day (they appear in Today and Calendar)
 - Daily musts on Today with a streak: one missed day a week is forgiven, two end it
 - Daily musts are now habit cards: own icon, streak and medal (7, 30, 100 days)
+- Finishing a habit plays a soft chime with a flame and stars (sound can be turned off)
 - Fixed: ticking a task on the Calendar no longer gets undone when it is also on Today

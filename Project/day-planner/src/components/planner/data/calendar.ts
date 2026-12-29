@@ -28,6 +28,8 @@ export interface CalEvent {
   weekly?: boolean; // repeats on this weekday
   task?: boolean; // a to-do with a date: shows a checkbox
   done?: boolean;
+  sprint?: boolean; // added from a weekly sprint on the Year page
+  goal?: string; // the year goal it serves
 }
 
 export interface CalendarState {

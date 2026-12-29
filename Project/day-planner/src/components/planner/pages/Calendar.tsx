@@ -4,7 +4,7 @@ import { useState } from "react";
 import { CalendarDays, Check, ChevronLeft, ChevronRight, Plus, Repeat } from "lucide-react";
 import { calendarStore, iso, KINDS, KIND_TONE, type CalEvent, type Kind } from "../data/calendar";
 import { daysUntil, plansStore } from "../data/plans";
-import { weekStart } from "../links";
+import { setDone, weekStart } from "../links";
 import { fmt, TONE, uid } from "../store";
 import { Panel, PanelHead, Select } from "../ui";
 import { PageHead, Remove, field } from "./kit";
@@ -42,7 +42,7 @@ export default function Calendar() {
     if (!draft.title.trim() || !draft.date) return;
     const start = draft.task ? undefined : mins(draft.from);
     const end = start === undefined ? undefined : Math.max(mins(draft.to) ?? start + 60, start + 15);
-    const e: CalEvent = { id: draft.id ?? uid(), title: draft.title.trim(), date: draft.date, start, end, kind: draft.kind, where: draft.where.trim() || undefined, weekly: (!draft.task && draft.weekly) || undefined, task: draft.task || undefined, done: draft.done };
+    const e: CalEvent = { ...cal.events.find((x) => x.id === draft.id), id: draft.id ?? uid(), title: draft.title.trim(), date: draft.date, start, end, kind: draft.kind, where: draft.where.trim() || undefined, weekly: (!draft.task && draft.weekly) || undefined, task: draft.task || undefined, done: draft.done };
     calendarStore.update((c) => ({ ...c, events: draft.id ? c.events.map((x) => (x.id === e.id ? e : x)) : [...c.events, e] }));
     setPicked(draft.date);
     setDraft(blank(draft.date));
@@ -94,7 +94,7 @@ export default function Calendar() {
             {dates(picked).map((t) => <p key={t} className="py-2 text-[14px] font-semibold">⚑ {t}</p>)}
             {list(picked).map((e) => (
               <div key={e.id} className="flex items-center gap-3 py-2">
-                {e.task ? <button className="dl-check" data-on={!!e.done} aria-label={e.done ? "Mark not done" : "Mark done"} onClick={() => patch(e.id, { done: !e.done })}>{e.done && <Check className="h-3.5 w-3.5" strokeWidth={3} />}</button> : <span className="h-8 w-1 rounded-full" style={{ background: TONE[KIND_TONE[e.kind]].bg }} />}
+                {e.task ? <button className="dl-check" data-on={!!e.done} aria-label={e.done ? "Mark not done" : "Mark done"} onClick={() => setDone(e.id, !e.done)}>{e.done && <Check className="h-3.5 w-3.5" strokeWidth={3} />}</button> : <span className="h-8 w-1 rounded-full" style={{ background: TONE[KIND_TONE[e.kind]].bg }} />}
                 <button className="min-w-0 flex-1 text-left" onClick={() => edit(e)} title="Edit">
                   <span className={`block truncate text-[14px] font-semibold ${e.done ? "text-[var(--dl-ink-3)] line-through" : ""}`}>{e.title} {e.weekly && <Repeat className="inline h-3 w-3" aria-label="repeats weekly" />}</span>
                   <span className="block truncate text-[12.5px] text-[var(--dl-ink-3)]">{e.task ? "To-do" : e.start != null ? `${fmt(e.start)}–${fmt(e.end ?? e.start + 60)}` : "All day"}{e.where ? ` · ${e.where}` : ""} · tap to edit</span>

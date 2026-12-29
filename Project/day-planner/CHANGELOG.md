@@ -11,3 +11,5 @@ Build the single page: npm run single  ->  single/planner.html
 - Removed Family, Library, Health, Yoga, Journal and Money; removed sample data
 - Appearance: Light, Dark or Auto
 - Supabase sync with sign-in, ready to deploy on Vercel (see SETUP.md)
+- Year page: year goals, 4 phases × 12 weekly sprints + review weeks, tasks by day (they appear in Today and Calendar)
+- Fixed: ticking a task on the Calendar no longer gets undone when it is also on Today

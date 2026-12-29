@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CalendarDays, Cloud, CloudRain, CloudSnow, House, Moon, MoonStar, Mountain, Plus, Search, Settings as Cog, Sun, Sunrise, Sunset, Sparkles } from "lucide-react";
+import { CalendarDays, Cloud, CloudRain, CloudSnow, House, Moon, MoonStar, Mountain, Plus, Search, Settings as Cog, Sun, Sunrise, Sunset, Sparkles, Target } from "lucide-react";
 import DayDial from "./DayDial";
 import CommandBar, { type Command } from "./CommandBar";
 import CloseDay, { type DayStat } from "./CloseDay";
@@ -24,13 +24,15 @@ import { eventsToday } from "./plan-day";
 import { syncStore } from "./sync";
 import Calendar from "./pages/Calendar";
 import Plans from "./pages/Plans";
+import Year from "./pages/Year";
 import Settings from "./pages/Settings";
 
-export type View = "today" | "calendar" | "plans" | "settings";
+export type View = "today" | "calendar" | "year" | "plans" | "settings";
 
 const NAV: { id: View; label: string; Icon: typeof House }[] = [
   { id: "today", label: "Today", Icon: House },
   { id: "calendar", label: "Calendar", Icon: CalendarDays },
+  { id: "year", label: "Year", Icon: Target },
   { id: "plans", label: "Plans", Icon: Mountain },
   { id: "settings", label: "Settings", Icon: Cog },
 ];
@@ -303,6 +305,7 @@ export default function Planner() {
           {sync === "error" && <p role="alert" className="dl-card mb-3 p-3 text-[13px] font-semibold">Changes are not being saved online. Copy a backup in Settings.</p>}
           {view === "today" && <Today name={name} s={s} all={all} now={now} onCloseDay={() => setCloseOpen(true)} />}
           {view === "calendar" && <Calendar />}
+          {view === "year" && <Year />}
           {view === "plans" && <Plans />}
           {view === "settings" && <Settings />}
         </div>

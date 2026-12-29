@@ -65,6 +65,12 @@ function syncTasks() {
   busy = false;
 }
 
+/** Tick a dated task from the Calendar or Year page, keeping Today's copy in step. */
+export function setDone(id: string, done: boolean) {
+  update((s) => ({ ...s, tasks: s.tasks.map((t) => (t.id === `cal-${id}` ? { ...t, done } : t)) }));
+  calendarStore.update((c) => ({ ...c, events: c.events.map((e) => (e.id === id ? { ...e, done } : e)) }));
+}
+
 export function startLinks() {
   const run = () => { rollover(); syncTasks(); };
   run();

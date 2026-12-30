@@ -15,4 +15,5 @@ Build the single page: npm run single  ->  single/planner.html
 - Daily musts on Today with a streak: one missed day a week is forgiven, two end it
 - Daily musts are now habit cards: own icon, streak and medal (7, 30, 100 days)
 - Finishing a habit plays a soft chime with a flame and stars (sound can be turned off)
+- "Daily musts" renamed to "Daily habits"; browse past and upcoming days; weekly habits (e.g. every Friday)
 - Fixed: ticking a task on the Calendar no longer gets undone when it is also on Today

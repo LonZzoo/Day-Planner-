@@ -27,6 +27,7 @@ import Plans from "./pages/Plans";
 import Year from "./pages/Year";
 import Musts from "./Musts";
 import Why from "./Why";
+import MainNotes from "./MainNotes";
 import Settings from "./pages/Settings";
 
 export type View = "today" | "calendar" | "year" | "plans" | "settings";
@@ -106,7 +107,10 @@ function Today({ name, s, all, now, onCloseDay }: { name: string; s: DayState; a
   return (
     <div className="space-y-5 pb-6">
       <Why />
-      <Musts now={now} />
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <Musts now={now} />
+        <MainNotes />
+      </div>
       <motion.div
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}

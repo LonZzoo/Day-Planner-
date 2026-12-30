@@ -114,22 +114,22 @@ export default function Musts({ now }: { now: Date }) {
           </span>
         } />
 
-      <div className="mb-2 flex items-center gap-2">
-        <button onClick={() => shift(-7)} aria-label="Previous week" className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--dl-surface-2)]"><ChevronLeft className="h-4 w-4" /></button>
+      <div className="mb-1 flex items-center gap-2">
+        <button onClick={() => shift(-7)} aria-label="Previous week" className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--dl-surface-2)]"><ChevronLeft className="h-4 w-4" /></button>
         <p className="flex-1 text-center text-[13px] font-semibold">{isToday ? "Today · " : ""}{dayName}</p>
         {!isToday && <button onClick={() => go(today)} className="rounded-full px-3 py-1.5 text-[12.5px] font-semibold text-[var(--dl-primary)]">Back to today</button>}
-        <button onClick={() => shift(7)} aria-label="Next week" className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--dl-surface-2)]"><ChevronRight className="h-4 w-4" /></button>
+        <button onClick={() => shift(7)} aria-label="Next week" className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--dl-surface-2)]"><ChevronRight className="h-4 w-4" /></button>
       </div>
-      <div className="mb-3 grid grid-cols-7 gap-1" aria-label="Week">
+      <div className="mb-2 grid grid-cols-7 gap-1" aria-label="Week">
         {DAYS.map((label, i) => {
           const d = new Date(first);
           d.setDate(d.getDate() + i);
           const key = iso(d), mark = marks[key];
           const look = mark === "done" ? { background: "var(--dl-mint)", color: "#fff" } : mark === "gift" ? { background: "var(--dl-amber)", color: "#fff" } : mark === "miss" ? { background: "var(--dl-coral)", color: "#fff" } : { background: "var(--dl-surface-2)", color: "var(--dl-ink-3)" };
           return (
-            <button key={key} onClick={() => go(key)} aria-label={`Show ${key}`} aria-pressed={key === date} className="flex flex-col items-center gap-1" data-mark={mark ?? "none"}>
+            <button key={key} onClick={() => go(key)} aria-label={`Show ${key}`} aria-pressed={key === date} className="flex flex-col items-center gap-0.5" data-mark={mark ?? "none"}>
               <span className="text-[11px] font-semibold" style={{ color: key === today ? "var(--dl-primary)" : "var(--dl-ink-3)" }}>{label}</span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-full text-[12px] font-semibold" title={mark === "gift" ? "Forgiven" : mark ?? ""}
+              <span className="flex h-7 w-7 items-center justify-center rounded-full text-[12px] font-semibold" title={mark === "gift" ? "Forgiven" : mark ?? ""}
                 style={{ ...look, outline: key === date ? "2px solid var(--dl-primary)" : undefined }}>
                 {mark === "done" ? <Check className="h-4 w-4" strokeWidth={3} /> : mark === "gift" ? <Gift className="h-4 w-4" /> : mark === "miss" ? <X className="h-4 w-4" strokeWidth={3} /> : d.getDate()}
               </span>
@@ -138,27 +138,27 @@ export default function Musts({ now }: { now: Date }) {
         })}
       </div>
 
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2 2xl:grid-cols-3">
         {list.map((m) => {
           const on = ticked.has(m.id), tone = TONE[m.tone ?? "coral"], Icon = ICONS[m.icon as IconName] ?? Star;
           const own = streakOf({ items: [m], log: s.log }, today).streak, won = medal(own);
           return (
             <div key={m.id} className="relative min-w-0">
               <motion.button animate={party === m.id ? { scale: [1, 0.93, 1.06, 1] } : { scale: 1 }} transition={{ duration: 0.45 }} whileTap={future ? undefined : { scale: 0.95 }} disabled={future} onClick={() => toggle(m.id)} aria-pressed={on} aria-label={on ? `Mark ${m.title} not done` : `Mark ${m.title} done`}
-                className="flex min-h-[124px] w-full flex-col justify-between gap-3 rounded-2xl p-3 text-left "
+                className="flex min-h-[76px] w-full flex-col justify-between gap-1.5 rounded-xl p-2 text-left"
                 style={{ background: on ? tone.bg : tone.soft, color: on ? "#fff" : undefined, opacity: future ? 0.65 : 1 }}>
                 <span className="flex w-full items-center justify-between gap-2">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full" style={{ background: on ? "rgba(255,255,255,0.28)" : "var(--dl-surface)", color: on ? "#fff" : tone.ink }}>
-                    {on ? <Check className="h-5 w-5" strokeWidth={3} /> : <Icon className="h-5 w-5" />}
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full" style={{ background: on ? "rgba(255,255,255,0.28)" : "var(--dl-surface)", color: on ? "#fff" : tone.ink }}>
+                    {on ? <Check className="h-4 w-4" strokeWidth={3} /> : <Icon className="h-4 w-4" />}
                   </span>
-                  <span className="flex items-center gap-1 text-[13px] font-bold tabular-nums" data-streak={own}><Flame className="h-4 w-4" fill={own ? "currentColor" : "none"} />{own}</span>
+                  <span className="flex items-center gap-1 text-[12.5px] font-bold tabular-nums" data-streak={own}>
+                    {won && <Medal className="h-4 w-4" style={{ color: on ? "#fff" : won.color }} aria-label={`${won.name} medal`} />}
+                    <Flame className="h-3.5 w-3.5" fill={own ? "currentColor" : "none"} />{own}
+                  </span>
                 </span>
-                <span className="flex w-full items-end justify-between gap-1">
-                  <span className="min-w-0">
-                    <span className="block text-[14px] leading-tight font-semibold break-words">{m.title}</span>
-                    <span className="mt-0.5 block text-[12px] opacity-75">{m.weekday != null ? `Every ${WEEKDAYS[m.weekday]} · ` : ""}{on ? "Done" : future ? "Coming up" : "Tap when done"}</span>
-                  </span>
-                  {won && <Medal className="h-6 w-6 shrink-0" style={{ color: on ? "#fff" : won.color }} aria-label={`${won.name} medal`} />}
+                <span className="block w-full min-w-0">
+                  <span className="block text-[13px] leading-tight font-semibold break-words">{m.title}</span>
+                  {m.weekday != null && <span className="block text-[11px] opacity-75">Every {WEEKDAYS[m.weekday]}</span>}
                 </span>
               </motion.button>
               <AnimatePresence>{party === m.id && <Celebrate onEnd={() => setParty(null)} />}</AnimatePresence>
@@ -170,8 +170,8 @@ export default function Musts({ now }: { now: Date }) {
             </div>
           );
         })}
-        {isToday && <button onClick={() => setAdding(true)} className="flex min-h-[124px] flex-col items-center justify-center gap-1 rounded-2xl border border-dashed text-[13px] font-semibold text-[var(--dl-ink-3)]" style={{ borderColor: "var(--dl-line)" }}>
-          <Plus className="h-6 w-6" />Add a habit
+        {isToday && <button onClick={() => setAdding(true)} className="flex min-h-[76px] flex-col items-center justify-center gap-1 rounded-2xl border border-dashed text-[13px] font-semibold text-[var(--dl-ink-3)]" style={{ borderColor: "var(--dl-line)" }}>
+          <Plus className="h-5 w-5" />Add a habit
         </button>}
       </div>
 

@@ -17,4 +17,5 @@ Build the single page: npm run single  ->  single/planner.html
 - Finishing a habit plays a soft chime with a flame and stars (sound can be turned off)
 - "Daily musts" renamed to "Daily habits"; browse past and upcoming days; weekly habits (e.g. every Friday)
 - "Why I started": your own reminders and quotes, one at random each time you open the app
+- Compact Daily habits, with a Notes grid next to it (below it on phones)
 - Fixed: ticking a task on the Calendar no longer gets undone when it is also on Today

@@ -8,7 +8,7 @@
 import { REFRESHERS } from "./kv";
 import { refreshDay } from "./store";
 
-export const KEYS = ["pro_day_v1", "pro_calendar_v1", "pro_plans_v1", "pro_year_v1", "pro_musts_v1", "pro_settings_v1", "pro_date", "pro_pulled"];
+export const KEYS = ["pro_day_v1", "pro_calendar_v1", "pro_plans_v1", "pro_year_v1", "pro_musts_v1", "pro_quotes_v1", "pro_settings_v1", "pro_date", "pro_pulled"];
 type Snap = { docs: { id: string; data(): { v?: string } | undefined }[]; metadata?: { fromCache?: boolean } };
 type Db = { collection(p: string): { doc(id: string): { set(d: { v: string }): Promise<unknown> }; onSnapshot(ok: (s: Snap) => void, bad?: (e: unknown) => void): () => void } };
 type Claude = { use(name: string): Promise<unknown> };

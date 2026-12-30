@@ -16,4 +16,5 @@ Build the single page: npm run single  ->  single/planner.html
 - Daily musts are now habit cards: own icon, streak and medal (7, 30, 100 days)
 - Finishing a habit plays a soft chime with a flame and stars (sound can be turned off)
 - "Daily musts" renamed to "Daily habits"; browse past and upcoming days; weekly habits (e.g. every Friday)
+- "Why I started": your own reminders and quotes, one at random each time you open the app
 - Fixed: ticking a task on the Calendar no longer gets undone when it is also on Today

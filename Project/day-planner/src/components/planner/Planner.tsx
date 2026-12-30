@@ -26,6 +26,7 @@ import Calendar from "./pages/Calendar";
 import Plans from "./pages/Plans";
 import Year from "./pages/Year";
 import Musts from "./Musts";
+import Why from "./Why";
 import Settings from "./pages/Settings";
 
 export type View = "today" | "calendar" | "year" | "plans" | "settings";
@@ -104,6 +105,7 @@ function Today({ name, s, all, now, onCloseDay }: { name: string; s: DayState; a
 
   return (
     <div className="space-y-5 pb-6">
+      <Why />
       <Musts now={now} />
       <motion.div
         initial={{ opacity: 0, scale: 0.98 }}

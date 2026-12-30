@@ -845,3 +845,34 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, .dl *::-webkit-scrollbar { dis
 }
 /* Colours change at once inside the circle, not one by one. */
 .dl-theming .dl *, .dl-theming body { transition-property: transform, opacity !important; }
+
+/* ---- Colour by purpose ----------------------------------------------------
+   warm (coral, orange) = energy · blue, indigo = focus · teal, green = calm.
+   color-mix with the surface keeps text readable in light and dark. */
+.dl main {
+  background:
+    radial-gradient(1100px 520px at 0% 0%, color-mix(in srgb, #2bb8a8 20%, transparent), transparent 70%),
+    radial-gradient(900px 520px at 100% 12%, color-mix(in srgb, #5b6cff 17%, transparent), transparent 70%),
+    radial-gradient(900px 600px at 50% 100%, color-mix(in srgb, #ff9f43 14%, transparent), transparent 70%),
+    var(--dl-bg);
+}
+.dl [data-box="why"], .dl [data-tile="why"] { --accent: #ff9f1c; }      /* energy */
+.dl [data-box="habits"], .dl [data-tile="habits"] { --accent: #ff6b57; }  /* energy */
+.dl [data-box="notes"], .dl [data-tile="notes"] { --accent: #17b0a0; }    /* calm */
+.dl [data-box="sky"], .dl [data-tile="sky"] { --accent: #38a3f0; }        /* calm */
+.dl [data-box="timeline"], .dl [data-tile="timeline"] { --accent: #4f6bff; } /* focus */
+.dl [data-box="tasks"], .dl [data-tile="tasks"] { --accent: #6a5cf0; }    /* focus */
+.dl [data-box="focus"], .dl [data-tile="focus"] { --accent: #2f9e6d; }    /* calm focus */
+.dl [data-box="habitboard"], .dl [data-tile="habitboard"] { --accent: #2f9e6d; }
+.dl [data-box] .dl-card {
+  background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 20%, var(--dl-surface)) 0%, color-mix(in srgb, var(--accent) 5%, var(--dl-surface)) 75%);
+  border-color: color-mix(in srgb, var(--accent) 32%, var(--dl-line));
+  box-shadow: inset 0 4px 0 var(--accent), var(--dl-shadow);
+}
+.dl [data-box="why"] .dl-card {
+  background: linear-gradient(135deg, color-mix(in srgb, #ffc53d 42%, var(--dl-surface)), color-mix(in srgb, #ff7a59 22%, var(--dl-surface)));
+}
+.dl [data-tile].dl-card {
+  background: color-mix(in srgb, var(--accent) 16%, var(--dl-surface));
+  box-shadow: inset 6px 0 0 var(--accent), var(--dl-shadow);
+}

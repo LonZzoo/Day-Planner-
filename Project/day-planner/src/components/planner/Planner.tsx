@@ -27,6 +27,7 @@ import Plans from "./pages/Plans";
 import Year from "./pages/Year";
 import Musts from "./Musts";
 import Why from "./Why";
+import Board from "./Board";
 import MainNotes from "./MainNotes";
 import Settings from "./pages/Settings";
 
@@ -106,11 +107,11 @@ function Today({ name, s, all, now, onCloseDay }: { name: string; s: DayState; a
 
   return (
     <div className="space-y-5 pb-6">
-      <Why />
-      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <Musts now={now} />
-        <MainNotes />
-      </div>
+      <Board boxes={[
+        { id: "why", name: "Why I started", node: <Why /> },
+        { id: "habits", name: "Daily habits", half: true, node: <Musts now={now} /> },
+        { id: "notes", name: "Notes", half: true, node: <MainNotes /> },
+        { id: "sky", name: "Greeting and day clock", node: (
       <motion.div
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -160,16 +161,13 @@ function Today({ name, s, all, now, onCloseDay }: { name: string; s: DayState; a
           </div></div>
         </DayScene>
       </motion.div>
-
-      {/* The day itself: everything with a time, and the tasks still waiting for one */}
-      <DayBoard s={s} minutes={realMin} />
-
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-        <TasksCard s={s} />
-        <FocusCard s={s} />
-      </div>
-
-      {s.habits.length > 0 && <HabitBoard s={s} day={day} half />}
+        ) },
+        // The day itself: everything with a time, and the tasks still waiting for one
+        { id: "timeline", name: "Day timeline", node: <DayBoard s={s} minutes={realMin} /> },
+        { id: "tasks", name: "Tasks", half: true, node: <TasksCard s={s} /> },
+        { id: "focus", name: "Focus timer", half: true, node: <FocusCard s={s} /> },
+        ...(s.habits.length > 0 ? [{ id: "habitboard", name: "Habit board", node: <HabitBoard s={s} day={day} half /> }] : []),
+      ]} />
     </div>
   );
 }

@@ -9,7 +9,7 @@ import { fmt } from "../store";
 import { Panel, PanelHead, Select } from "../ui";
 import { PageHead, field } from "./kit";
 
-const KEYS = ["pro_day_v1", "pro_calendar_v1", "pro_plans_v1", "pro_year_v1", "pro_musts_v1", "pro_quotes_v1", "pro_mainnotes_v1", "pro_settings_v1", "pro_date", "pro_pulled"];
+const KEYS = ["pro_day_v1", "pro_calendar_v1", "pro_plans_v1", "pro_year_v1", "pro_musts_v1", "pro_quotes_v1", "pro_mainnotes_v1", "pro_layout_v1", "pro_settings_v1", "pro_date", "pro_pulled"];
 const HOURS = Array.from({ length: 18 }, (_, i) => (i + 6) * 60);
 
 export default function Settings() {

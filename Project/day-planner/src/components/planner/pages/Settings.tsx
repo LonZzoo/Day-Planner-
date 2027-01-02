@@ -8,8 +8,9 @@ import { settingsStore } from "../data/settings";
 import { fmt } from "../store";
 import { Panel, PanelHead, Select } from "../ui";
 import { PageHead, field } from "./kit";
+import Reminders from "./Reminders";
 
-const KEYS = ["pro_day_v1", "pro_calendar_v1", "pro_plans_v1", "pro_year_v1", "pro_musts_v1", "pro_quotes_v1", "pro_mainnotes_v1", "pro_layout_v1", "pro_settings_v1", "pro_date", "pro_pulled"];
+const KEYS = ["pro_day_v1", "pro_calendar_v1", "pro_plans_v1", "pro_year_v1", "pro_musts_v1", "pro_quotes_v1", "pro_mainnotes_v1", "pro_layout_v1", "pro_settings_v1", "pro_remind_v1", "pro_date", "pro_pulled"];
 const HOURS = Array.from({ length: 18 }, (_, i) => (i + 6) * 60);
 
 export default function Settings() {
@@ -46,6 +47,7 @@ export default function Settings() {
           <label className="text-[12px] font-semibold text-[var(--dl-ink-3)]">Day ends<Select className="w-full" value={s.until} onChange={(e) => set({ until: Number(e.target.value) })}>{HOURS.filter((h) => h > s.from).map((h) => <option key={h} value={h}>{fmt(h)}</option>)}</Select></label>
         </div>
       </Panel>
+      <Reminders />
       <Panel>
         <PanelHead icon={SunMoon} tone="violet" title="Appearance" sub="Saved on each device" />
         <div className="grid grid-cols-3 gap-1 rounded-full bg-[var(--dl-surface-2)] p-1" role="radiogroup" aria-label="Appearance">

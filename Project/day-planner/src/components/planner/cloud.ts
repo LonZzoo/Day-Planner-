@@ -7,6 +7,7 @@
  * Changes made offline are remembered and sent when the connection is back.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { makePush } from "./push";
 import { account, KEYS, refreshAll, show } from "./sync";
 
 const VER = "pro_ver", DIRTY = "pro_dirty", OWNER = "pro_owner";
@@ -80,9 +81,12 @@ export async function startCloud(db: SupabaseClient, userId: string) {
     if (this === localStorage && KEYS.includes(k) && before !== v) { dirty.add(k); note(); later(); }
   };
 
+  account.push = makePush(db);
+
   account.signOut = async () => {
     await sync();
     if (dirty.size && !window.confirm("Some changes are not saved online yet. Sign out and lose them?")) return;
+    await account.push?.disable().catch(() => {}); // no reminders for a signed-out phone
     Storage.prototype.setItem = raw;
     await db.auth.signOut({ scope: "local" });
     forget();

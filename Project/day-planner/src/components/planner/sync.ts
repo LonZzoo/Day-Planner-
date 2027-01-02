@@ -6,9 +6,10 @@
  * Anywhere else (your own computer) it does nothing and data stays in the browser.
  */
 import { REFRESHERS } from "./kv";
+import type { Push } from "./push";
 import { refreshDay } from "./store";
 
-export const KEYS = ["pro_day_v1", "pro_calendar_v1", "pro_plans_v1", "pro_year_v1", "pro_musts_v1", "pro_quotes_v1", "pro_mainnotes_v1", "pro_layout_v1", "pro_settings_v1", "pro_date", "pro_pulled"];
+export const KEYS = ["pro_day_v1", "pro_calendar_v1", "pro_plans_v1", "pro_year_v1", "pro_musts_v1", "pro_quotes_v1", "pro_mainnotes_v1", "pro_layout_v1", "pro_settings_v1", "pro_remind_v1", "pro_date", "pro_pulled"];
 type Snap = { docs: { id: string; data(): { v?: string } | undefined }[]; metadata?: { fromCache?: boolean } };
 type Db = { collection(p: string): { doc(id: string): { set(d: { v: string }): Promise<unknown> }; onSnapshot(ok: (s: Snap) => void, bad?: (e: unknown) => void): () => void } };
 type Claude = { use(name: string): Promise<unknown> };
@@ -22,7 +23,7 @@ export const show = (s: SyncState) => { state = s; subs.forEach((f) => f()); };
 export const refreshAll = () => { refreshDay(); REFRESHERS.forEach((f) => f()); };
 
 /** Set by cloud.ts when you are signed in, so Settings can offer "Sign out". */
-export const account: { signOut?: () => Promise<void> } = {};
+export const account: { signOut?: () => Promise<void>; push?: Push } = {};
 
 /** Resolves once saved data has arrived (or after 8 seconds), so the app starts on fresh data. */
 export function startSync(): Promise<void> {

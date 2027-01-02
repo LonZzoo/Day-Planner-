@@ -10,6 +10,7 @@ const serif = Instrument_Serif({ variable: "--font-dl-display", subsets: ["latin
 export const metadata: Metadata = {
   title: "My Day Planner",
   description: "A personal day planner: timeline, top three, focus timer, habits and notes.",
+  appleWebApp: { capable: true, title: "Planner" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

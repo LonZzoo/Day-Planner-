@@ -21,3 +21,4 @@ Build the single page: npm run single  ->  single/planner.html
 - "Move boxes" on Today: drag the boxes into your own order
 - Colour by purpose: warm for energy, blue for focus, teal and green for calm
 - Fixed: ticking a task on the Calendar no longer gets undone when it is also on Today
+- Install on phone: app icon and install settings, so it opens from the home screen like an app (needs internet)
